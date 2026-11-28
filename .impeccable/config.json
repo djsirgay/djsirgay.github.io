@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-28T21:37:40.470Z",
+        "reason": "Agent: static scan applies the retired source-page palette to hidden markup. IAB confirms main has no rendered client rects after desktop startup. Actual Public Record uses #666, #0000ee and #000 on #fff; archive CTA uses #000 on #c0c0c0. All exceed AA. Recheck the live runtime when editing styles; preserve the existing Windows 95 presentation."
+      }
+    ]
+  }
+}

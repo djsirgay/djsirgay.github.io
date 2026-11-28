@@ -18,6 +18,7 @@
     source: $('.article-source', card)?.textContent?.trim() || 'Internet',
     summary: $('p', card)?.textContent?.trim() || '',
     image: $('img', card)?.src || '',
+    actionLabel: $('strong', card)?.textContent?.trim() || 'Open source ↗',
     href: card.href || '#'
   }));
 
@@ -487,7 +488,15 @@
   /* Public record looks like a period news portal inside Internet Explorer. */
   const browser = makeWindow({id:'browser',title:'Internet Explorer — Yahoo! News / DJ Sir Gay',className:'dr-browser',x:Math.max(200,innerWidth*.34),y:80,hidden:true,html:`<div class="dr-menubar"><span>File</span><span>Edit</span><span>View</span><span>Favorites</span><span>Help</span></div><div class="dr-address"><strong>Address</strong><input readonly value="http://news.yahoo.com/djsirgay/public-record"></div><div class="dr-browser-content"><div class="dr-yahoo-head">Yahoo! <small>Public Record / DJ Sir Gay</small></div><div class="dr-record-tagline">More than a DJ. <span>Unfortunately.</span></div><div data-news></div></div>`});
   const news=$('[data-news]',browser); articleCards.forEach((a,i)=>{const row=document.createElement('button');row.type='button';row.className='dr-news-row';row.innerHTML=`<img src="${esc(a.image)}" alt=""><div><small>${esc(a.source)}</small><h3>${esc(a.title)}</h3><p>${esc(a.summary)}</p></div>`;row.addEventListener('click',()=>openArticle(a,i));news.append(row)});
-  function openArticle(a,i){let win=windows.get(`article-${i}`);if(win){win.classList.remove('hidden');focusWin(win);return;}win=makeWindow({id:`article-${i}`,title:`Internet Explorer — ${a.title}`,className:'dr-article-preview',x:240+i*25,y:120+i*18,html:`<img src="${esc(a.image)}" alt=""><h2>${esc(a.title)}</h2><p><strong>${esc(a.source)}</strong></p><p>${esc(a.summary)}</p><a class="dr-btn primary" href="${esc(a.href)}" target="_blank" rel="noreferrer">Read full article ↗</a>`});}
+  const archiveLink = $('[data-public-record-archive]');
+  if (archiveLink) {
+    const archiveRow = document.createElement('p');
+    const link = archiveLink.cloneNode(true);
+    link.className = 'dr-btn';
+    archiveRow.append(link);
+    news.after(archiveRow);
+  }
+  function openArticle(a,i){let win=windows.get(`article-${i}`);if(win){win.classList.remove('hidden');focusWin(win);return;}win=makeWindow({id:`article-${i}`,title:`Internet Explorer — ${a.title}`,className:'dr-article-preview',x:240+i*25,y:120+i*18,html:`<img src="${esc(a.image)}" alt=""><h2>${esc(a.title)}</h2><p><strong>${esc(a.source)}</strong></p><p>${esc(a.summary)}</p><a class="dr-btn primary" href="${esc(a.href)}" target="_blank" rel="noreferrer">${esc(a.actionLabel)}</a>`});}
 
   /* Stay Strong stays in its original standalone utility window. */
   makeWindow({id:'stay',title:'C:\\WINDOWS\\SYSTEM\\STAY_FUCKING_STRONG.SYS',className:'dr-stay',x:145,y:Math.max(380,innerHeight-225),hidden:mobile(),html:`<div class="dr-ledbox" aria-label="STAY FUC*ING STRONG and rotating DJ Sir Gay messages"><div class="dr-led-sequence">${ledMarkup()}</div></div><div class="dr-statusbar">Live message board / rear-window LED / Los Angeles</div>`});
